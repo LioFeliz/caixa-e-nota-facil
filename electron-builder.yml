@@ -1,0 +1,31 @@
+
+appId: "app.lovable.caixa-e-nota-facil"
+productName: "CaixaFácil"
+directories:
+  output: "releases"
+  buildResources: "public"
+files:
+  - "dist/**/*"
+  - "electron/**/*"
+win:
+  icon: "public/favicon.ico"
+  target:
+    - target: "nsis"
+      arch:
+        - "x64"
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: "CaixaFácil"
+  uninstallDisplayName: "CaixaFácil"
+mac:
+  icon: "public/favicon.ico"
+  category: "public.app-category.business"
+linux:
+  icon: "public/favicon.ico"
+  target:
+    - "AppImage"
+    - "deb"
+  category: "Office"
