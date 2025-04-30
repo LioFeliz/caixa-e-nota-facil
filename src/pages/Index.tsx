@@ -1,11 +1,10 @@
-
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { 
   BarChart3,
   Package,
   ShoppingCart,
-  FileText
+  ClipboardCheck
 } from "lucide-react";
 
 const Index = () => {
@@ -31,10 +30,10 @@ const Index = () => {
       path: "/caixa"
     },
     {
-      title: "Notas Fiscais Eletrônicas",
-      description: "Emita e gerencie notas fiscais eletrônicas de forma simples",
-      icon: FileText,
-      path: "/notas-fiscais"
+      title: "Ordens de Serviço",
+      description: "Gerencie solicitações de serviço e atendimentos técnicos",
+      icon: ClipboardCheck,
+      path: "/ordens-servico"
     },
   ];
 
@@ -74,7 +73,7 @@ const Index = () => {
                 Sistema de gerenciamento comercial completo
               </h1>
               <p className="text-xl text-muted-foreground">
-                Controle de estoque, frente de caixa e declaração de notas fiscais eletrônicas em uma única plataforma.
+                Controle de estoque, frente de caixa e ordens de serviço em uma única plataforma.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Button size="lg" onClick={() => navigate("/dashboard")}>

@@ -26,32 +26,35 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import {
-  ChevronDown,
   FileText,
   Plus,
   Printer,
   Search,
   Send,
-  Trash2
+  Trash2,
+  ClipboardCheck,
+  Clock,
+  User
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
 
-export function InvoiceForm() {
+export function ServiceOrderForm() {
   const [activeTab, setActiveTab] = useState("new");
   
   return (
     <Tabs defaultValue="new" className="space-y-4" onValueChange={setActiveTab}>
       <TabsList>
-        <TabsTrigger value="new">Nova Nota Fiscal</TabsTrigger>
-        <TabsTrigger value="history">Histórico de Notas</TabsTrigger>
+        <TabsTrigger value="new">Nova Ordem de Serviço</TabsTrigger>
+        <TabsTrigger value="history">Histórico de Ordens</TabsTrigger>
       </TabsList>
       
       <TabsContent value="new" className="space-y-4">
         <Card>
           <CardHeader>
-            <CardTitle>Emissão de Nota Fiscal Eletrônica</CardTitle>
+            <CardTitle>Registro de Ordem de Serviço</CardTitle>
             <CardDescription>
-              Preencha os dados para emitir uma nova NF-e
+              Preencha os dados para criar uma nova ordem de serviço
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -75,8 +78,8 @@ export function InvoiceForm() {
                     <Input id="document" placeholder="00.000.000/0000-00" disabled />
                   </div>
                   <div>
-                    <Label htmlFor="ie">Inscrição Estadual</Label>
-                    <Input id="ie" placeholder="Inscrição Estadual" disabled />
+                    <Label htmlFor="phone">Telefone</Label>
+                    <Input id="phone" placeholder="(00) 00000-0000" />
                   </div>
                 </div>
                 
@@ -89,67 +92,78 @@ export function InvoiceForm() {
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="invoiceType">Tipo de Nota</Label>
-                    <Select defaultValue="sale">
-                      <SelectTrigger id="invoiceType">
-                        <SelectValue placeholder="Selecione o tipo" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="sale">Venda</SelectItem>
-                        <SelectItem value="return">Devolução</SelectItem>
-                        <SelectItem value="complimentary">Bonificação</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <Label htmlFor="paymentMethod">Forma de Pagamento</Label>
-                    <Select defaultValue="creditCard">
-                      <SelectTrigger id="paymentMethod">
+                    <Label htmlFor="priority">Prioridade</Label>
+                    <Select defaultValue="normal">
+                      <SelectTrigger id="priority">
                         <SelectValue placeholder="Selecione" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="creditCard">Cartão de Crédito</SelectItem>
-                        <SelectItem value="debitCard">Cartão de Débito</SelectItem>
-                        <SelectItem value="cash">Dinheiro</SelectItem>
-                        <SelectItem value="pix">PIX</SelectItem>
-                        <SelectItem value="bankSlip">Boleto</SelectItem>
+                        <SelectItem value="low">Baixa</SelectItem>
+                        <SelectItem value="normal">Normal</SelectItem>
+                        <SelectItem value="high">Alta</SelectItem>
+                        <SelectItem value="urgent">Urgente</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
-                </div>
-                
-                <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="natureOperation">Natureza da Operação</Label>
-                    <Select defaultValue="sale">
-                      <SelectTrigger id="natureOperation">
+                    <Label htmlFor="status">Status</Label>
+                    <Select defaultValue="open">
+                      <SelectTrigger id="status">
                         <SelectValue placeholder="Selecione" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="sale">Venda de Mercadorias</SelectItem>
-                        <SelectItem value="service">Prestação de Serviços</SelectItem>
-                        <SelectItem value="return">Devolução de Mercadorias</SelectItem>
+                        <SelectItem value="open">Aberta</SelectItem>
+                        <SelectItem value="in_progress">Em Andamento</SelectItem>
+                        <SelectItem value="waiting_parts">Aguardando Peças</SelectItem>
+                        <SelectItem value="completed">Concluída</SelectItem>
+                        <SelectItem value="cancelled">Cancelada</SelectItem>
                       </SelectContent>
                     </Select>
-                  </div>
-                  <div>
-                    <Label htmlFor="invoiceSeries">Série</Label>
-                    <Input id="invoiceSeries" defaultValue="1" />
                   </div>
                 </div>
                 
                 <div>
-                  <Label htmlFor="notes">Informações Adicionais</Label>
-                  <Input id="notes" placeholder="Observações" />
+                  <Label htmlFor="technician">Técnico Responsável</Label>
+                  <Select>
+                    <SelectTrigger id="technician">
+                      <SelectValue placeholder="Selecione um técnico" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="tech1">Carlos Silva</SelectItem>
+                      <SelectItem value="tech2">Ana Oliveira</SelectItem>
+                      <SelectItem value="tech3">Roberto Santos</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
+                
+                <div>
+                  <Label htmlFor="scheduledDate">Data Agendada</Label>
+                  <Input id="scheduledDate" type="date" />
+                </div>
+              </div>
+            </div>
+            
+            <div className="space-y-4 mb-6">
+              <div>
+                <Label htmlFor="description">Descrição do Problema</Label>
+                <Textarea 
+                  id="description" 
+                  placeholder="Descreva detalhadamente o problema relatado pelo cliente" 
+                  className="min-h-24"
+                />
+              </div>
+              
+              <div>
+                <Label htmlFor="equipment">Equipamento</Label>
+                <Input id="equipment" placeholder="Modelo, marca e número de série" />
               </div>
             </div>
             
             <div className="mt-6">
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-lg font-semibold">Produtos</h3>
+                <h3 className="text-lg font-semibold">Peças e Serviços</h3>
                 <Button size="sm">
-                  <Plus className="h-4 w-4 mr-1" /> Adicionar Produto
+                  <Plus className="h-4 w-4 mr-1" /> Adicionar Item
                 </Button>
               </div>
               
@@ -157,7 +171,8 @@ export function InvoiceForm() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="w-[40%]">Produto</TableHead>
+                      <TableHead className="w-[40%]">Descrição</TableHead>
+                      <TableHead>Tipo</TableHead>
                       <TableHead>Qtd</TableHead>
                       <TableHead>Valor Unit.</TableHead>
                       <TableHead>Subtotal</TableHead>
@@ -166,10 +181,11 @@ export function InvoiceForm() {
                   </TableHeader>
                   <TableBody>
                     <TableRow>
-                      <TableCell>Notebook Dell Inspiron</TableCell>
+                      <TableCell>Mão de obra - Manutenção</TableCell>
+                      <TableCell>Serviço</TableCell>
                       <TableCell>1</TableCell>
-                      <TableCell>R$ 3.599,90</TableCell>
-                      <TableCell>R$ 3.599,90</TableCell>
+                      <TableCell>R$ 150,00</TableCell>
+                      <TableCell>R$ 150,00</TableCell>
                       <TableCell className="text-right">
                         <Button variant="ghost" size="icon">
                           <Trash2 className="h-4 w-4" />
@@ -177,10 +193,11 @@ export function InvoiceForm() {
                       </TableCell>
                     </TableRow>
                     <TableRow>
-                      <TableCell>Mouse sem fio Logitech</TableCell>
+                      <TableCell>Placa de circuito principal</TableCell>
+                      <TableCell>Peça</TableCell>
                       <TableCell>1</TableCell>
-                      <TableCell>R$ 129,90</TableCell>
-                      <TableCell>R$ 129,90</TableCell>
+                      <TableCell>R$ 320,00</TableCell>
+                      <TableCell>R$ 320,00</TableCell>
                       <TableCell className="text-right">
                         <Button variant="ghost" size="icon">
                           <Trash2 className="h-4 w-4" />
@@ -195,22 +212,22 @@ export function InvoiceForm() {
                 <div className="w-64 space-y-2">
                   <div className="flex justify-between">
                     <span className="text-sm text-muted-foreground">Subtotal:</span>
-                    <span>R$ 3.729,80</span>
+                    <span>R$ 470,00</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-sm text-muted-foreground">Impostos:</span>
-                    <span>R$ 447,58</span>
+                    <span className="text-sm text-muted-foreground">Desconto:</span>
+                    <span>R$ 0,00</span>
                   </div>
                   <div className="flex justify-between font-bold">
                     <span>Total:</span>
-                    <span>R$ 4.177,38</span>
+                    <span>R$ 470,00</span>
                   </div>
                 </div>
               </div>
               
               <div className="flex justify-end gap-2 mt-6">
                 <Button variant="outline">Cancelar</Button>
-                <Button>Emitir Nota Fiscal</Button>
+                <Button>Salvar Ordem</Button>
               </div>
             </div>
           </CardContent>
@@ -220,25 +237,31 @@ export function InvoiceForm() {
       <TabsContent value="history">
         <Card>
           <CardHeader>
-            <CardTitle>Histórico de Notas Fiscais</CardTitle>
+            <CardTitle>Histórico de Ordens de Serviço</CardTitle>
             <CardDescription>
-              Consulte e gerencie notas fiscais emitidas
+              Consulte e gerencie ordens de serviço
             </CardDescription>
             <div className="flex flex-col md:flex-row gap-4 mt-4">
               <div className="relative flex-1">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="Buscar por número, cliente ou CNPJ/CPF..."
+                  placeholder="Buscar por número, cliente ou equipamento..."
                   className="pl-8"
                 />
               </div>
-              <select className="h-10 rounded-md border border-input bg-background px-3 py-2">
-                <option value="all">Todos os status</option>
-                <option value="approved">Aprovada</option>
-                <option value="processing">Processando</option>
-                <option value="rejected">Rejeitada</option>
-                <option value="cancelled">Cancelada</option>
-              </select>
+              <Select defaultValue="all">
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder="Status" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todos os status</SelectItem>
+                  <SelectItem value="open">Aberta</SelectItem>
+                  <SelectItem value="in_progress">Em Andamento</SelectItem>
+                  <SelectItem value="waiting_parts">Aguardando Peças</SelectItem>
+                  <SelectItem value="completed">Concluída</SelectItem>
+                  <SelectItem value="cancelled">Cancelada</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           </CardHeader>
           <CardContent>
@@ -248,86 +271,80 @@ export function InvoiceForm() {
                   <TableRow>
                     <TableHead>Número</TableHead>
                     <TableHead>Cliente</TableHead>
-                    <TableHead className="hidden md:table-cell">Emissão</TableHead>
-                    <TableHead>Valor</TableHead>
+                    <TableHead className="hidden md:table-cell">Data</TableHead>
                     <TableHead>Status</TableHead>
+                    <TableHead>Valor</TableHead>
                     <TableHead className="text-right">Ações</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {[
                     {
-                      number: "000000001",
-                      series: "1",
+                      number: "OS-00001",
                       customer: "Maria Silva",
-                      document: "123.456.789-00",
+                      equipmentType: "Notebook Dell",
                       date: "12/04/2025",
-                      value: "R$ 4.177,38",
-                      status: "Aprovada"
+                      status: "Concluída",
+                      value: "R$ 470,00"
                     },
                     {
-                      number: "000000002",
-                      series: "1",
+                      number: "OS-00002",
                       customer: "João Santos",
-                      document: "234.567.890-00",
+                      equipmentType: "Impressora HP",
                       date: "11/04/2025",
-                      value: "R$ 1.259,90",
-                      status: "Aprovada"
+                      status: "Em Andamento",
+                      value: "R$ 320,00"
                     },
                     {
-                      number: "000000003",
-                      series: "1",
+                      number: "OS-00003",
                       customer: "Ana Oliveira",
-                      document: "345.678.901-00",
+                      equipmentType: "Smartphone Samsung",
                       date: "10/04/2025",
-                      value: "R$ 3.850,00",
-                      status: "Processando"
+                      status: "Aguardando Peças",
+                      value: "R$ 290,00"
                     },
                     {
-                      number: "000000004",
-                      series: "1",
+                      number: "OS-00004",
                       customer: "Carlos Pereira",
-                      document: "456.789.012-00",
+                      equipmentType: "Monitor LG",
                       date: "09/04/2025",
-                      value: "R$ 780,50",
-                      status: "Rejeitada"
+                      status: "Aberta",
+                      value: "R$ 150,00"
                     },
                     {
-                      number: "000000005",
-                      series: "1",
+                      number: "OS-00005",
                       customer: "Laura Costa",
-                      document: "567.890.123-00",
+                      equipmentType: "Desktop Lenovo",
                       date: "08/04/2025",
-                      value: "R$ 2.345,75",
-                      status: "Cancelada"
+                      status: "Cancelada",
+                      value: "R$ 0,00"
                     }
-                  ].map((invoice, index) => (
+                  ].map((order, index) => (
                     <TableRow key={index}>
                       <TableCell className="font-medium">
-                        {invoice.number}
-                        <div className="text-xs text-muted-foreground">Série: {invoice.series}</div>
+                        {order.number}
+                        <div className="text-xs text-muted-foreground">{order.equipmentType}</div>
                       </TableCell>
-                      <TableCell>
-                        {invoice.customer}
-                        <div className="text-xs text-muted-foreground">{invoice.document}</div>
-                      </TableCell>
-                      <TableCell className="hidden md:table-cell">{invoice.date}</TableCell>
-                      <TableCell>{invoice.value}</TableCell>
+                      <TableCell>{order.customer}</TableCell>
+                      <TableCell className="hidden md:table-cell">{order.date}</TableCell>
                       <TableCell>
                         <div className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
                           ${
-                            invoice.status === "Aprovada" 
+                            order.status === "Concluída" 
                               ? "bg-success/10 text-success" 
-                              : invoice.status === "Processando"
+                              : order.status === "Em Andamento"
                               ? "bg-info/10 text-info"
-                              : invoice.status === "Rejeitada"
-                              ? "bg-destructive/10 text-destructive"
+                              : order.status === "Aberta"
+                              ? "bg-primary/10 text-primary"
+                              : order.status === "Aguardando Peças"
+                              ? "bg-warning/10 text-warning"
                               : "bg-muted/50 text-muted-foreground"
                           }
                         `}>
-                          {invoice.status}
+                          {order.status}
                         </div>
                       </TableCell>
+                      <TableCell>{order.value}</TableCell>
                       <TableCell className="text-right">
                         <Button variant="ghost" size="icon" title="Visualizar">
                           <FileText className="h-4 w-4" />

@@ -19,7 +19,7 @@ import {
   BarChart3, 
   Package, 
   ShoppingCart, 
-  FileText, 
+  ClipboardCheck, 
   Settings,
   LogOut
 } from "lucide-react";
@@ -52,9 +52,9 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
       icon: ShoppingCart,
     },
     {
-      title: "Notas Fiscais",
-      path: "/notas-fiscais",
-      icon: FileText,
+      title: "Ordens de Serviço",
+      path: "/ordens-servico",
+      icon: ClipboardCheck,
     },
   ];
   
